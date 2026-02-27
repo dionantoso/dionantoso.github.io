@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Untuk Kamu ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            float: "float 4s ease-in-out infinite",
+            fadeIn: "fadeIn 2s ease-in-out",
+            fall: "fall linear forwards"
+          },
+          keyframes: {
+            float: {
+              "0%,100%": { transform: "translateY(0)" },
+              "50%": { transform: "translateY(-15px)" }
+            },
+            fadeIn: {
+              "0%": { opacity: 0 },
+              "100%": { opacity: 1 }
+            },
+            fall: {
+              "0%": { transform: "translateY(-10vh)", opacity: 1 },
+              "100%": { transform: "translateY(100vh)", opacity: 0 }
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-pink-200 via-pink-300 to-rose-400 min-h-screen flex flex-col items-center justify-center text-center overflow-hidden relative">
+
+  <!-- Love Container -->
+  <div id="loveContainer" class="fixed inset-0 pointer-events-none"></div>
+
+  <!-- Card -->
+  <div class="bg-white/80 backdrop-blur-md p-10 rounded-3xl shadow-2xl max-w-md animate-fadeIn relative z-10">
+
+    <h1 class="text-4xl font-bold text-pink-600 animate-float mb-4">
+      ❤️ Untuk Kamu ❤️
+    </h1>
+
+    <p id="textBaper" class="text-gray-700 text-lg mb-6">
+      Aku cuma mau bilang sesuatu...
+    </p>
+
+    <button onclick="buatBaper()" 
+      class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-full shadow-lg transition transform hover:scale-110">
+      Klik Aku 💌
+    </button>
+
+  </div>
+
+<script>
+  const kataBaper = [
+    "Kalau dunia gelap, kamu itu cahaya paling terang di hidup aku ✨",
+    "Aku nggak sempurna, tapi cintaku ke kamu selalu full version ❤️",
+    "Setiap detik bareng kamu, rasanya kayak mimpi yang nggak mau aku bangunin 😘",
+    "Kamu tau nggak kenapa aku betah? Karena rumahku itu kamu 🏠💕",
+    "Kalau aku disuruh milih lagi, aku tetap pilih kamu. Tanpa ragu."
+  ];
+
+  function buatBaper() {
+    const random = Math.floor(Math.random() * kataBaper.length);
+    document.getElementById("textBaper").innerText = kataBaper[random];
+    spawnHearts(15);
+  }
+
+  function spawnHearts(jumlah) {
+    for (let i = 0; i < jumlah; i++) {
+      const heart = document.createElement("div");
+      heart.innerText = "💖";
+      heart.className = "absolute text-2xl";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animation = `fall ${3 + Math.random() * 3}s linear forwards`;
+      heart.style.fontSize = (20 + Math.random() * 30) + "px";
+      document.getElementById("loveContainer").appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+  }
+
+  // Auto love falling
+  setInterval(() => {
+    spawnHearts(3);
+  }, 1500);
+
+</script>
+
+</body>
+</html>
